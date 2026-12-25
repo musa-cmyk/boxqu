@@ -18,7 +18,7 @@ import situs from '../situs.mjs';
       <div class="alat"><Alat /></div>
       <input id="cari" type="search" placeholder="Cari karya" aria-label="Cari karya" autocomplete="off" />
     </header>
-    <main id="rak">
+    <main>
       {rak.map((r) => (
         <section class="rak" aria-labelledby={`rak-${r.id}`}>
           <h2 id={`rak-${r.id}`}>{r.nama}</h2>
