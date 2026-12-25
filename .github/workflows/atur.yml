@@ -26,7 +26,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - if: steps.robot.outputs.terbit == 'true'
-        run: bash scripts/simpan.sh "Atur karya dari issue #$NOMOR"
+        run: |
+          bash scripts/simpan.sh "Atur karya dari issue #$NOMOR"
         env:
           NOMOR: ${{ github.event.issue.number }}
       - if: steps.robot.outputs.terbit == 'true'

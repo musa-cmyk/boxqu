@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { buatSlug, bukaKatalog } from '../scripts/lib/katalog.mjs';
 
@@ -19,4 +19,7 @@ test('pengumuman lonceng valid', () => {
   const { announcements } = JSON.parse(readFileSync('meta/info.json', 'utf8'));
   assert.equal(new Set(announcements.map((a) => a.id)).size, announcements.length);
   for (const a of announcements) assert.ok(a.title && a.body && /^\d{4}-\d\d-\d\d$/.test(a.date) && ['info', 'update', 'penting'].includes(a.type), a.id);
+});
+test('perintah satu baris di workflow tidak terpotong tanda pagar', () => {
+  for (const b of readdirSync('.github/workflows')) for (const baris of readFileSync(`.github/workflows/${b}`, 'utf8').split('\n')) if (/^\s*(- )?run: (?!\|)/.test(baris)) assert.doesNotMatch(baris, /\s#/, `${b}: ${baris}`);
 });
