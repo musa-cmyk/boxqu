@@ -10,5 +10,8 @@
   "ikon": "kasgriya.svg",
   "urutan": 11,
   "ditambahkan": "2026-12-25",
-  "ikonSementara": true
+  "ikonAsal": {
+    "jalur": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+    "sidik": "1a4656ed23333d07"
+  }
 }

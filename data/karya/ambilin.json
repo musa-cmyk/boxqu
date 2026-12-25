@@ -11,5 +11,8 @@
   "ikon": "ambilin.svg",
   "urutan": 7,
   "ditambahkan": "2026-12-25",
-  "ikonSementara": true
+  "ikonAsal": {
+    "jalur": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+    "sidik": "39ebd35dc692b206"
+  }
 }

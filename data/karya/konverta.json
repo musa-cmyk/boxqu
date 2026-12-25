@@ -11,5 +11,8 @@
   "ikon": "konverta.svg",
   "urutan": 4,
   "ditambahkan": "2026-12-25",
-  "ikonSementara": true
+  "ikonAsal": {
+    "jalur": "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+    "sidik": "573b82cd51cdefce"
+  }
 }

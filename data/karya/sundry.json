@@ -10,5 +10,8 @@
   "ikon": "sundry.svg",
   "urutan": 5,
   "ditambahkan": "2026-12-25",
-  "ikonSementara": true
+  "ikonAsal": {
+    "jalur": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+    "sidik": "37ba7b1750b728de"
+  }
 }

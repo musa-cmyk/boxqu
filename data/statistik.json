@@ -1,6 +1,6 @@
 {
   "1369042909": {
-    "bintang": 0,
+    "bintang": 1,
     "web": "https://tbpsr-demo.vercel.app/",
     "versi": null,
     "apk": null,
@@ -8,7 +8,7 @@
     "tanggal": "2026-12-25"
   },
   "1379333994": {
-    "bintang": 0,
+    "bintang": 1,
     "web": null,
     "versi": "1.8",
     "apk": "https://github.com/musa-cmyk/IQRAapp/releases/download/v1.8-build10/IQRAapp-v1.8-build10.apk",
@@ -16,7 +16,7 @@
     "tanggal": "2026-12-25"
   },
   "1412710979": {
-    "bintang": 0,
+    "bintang": 1,
     "web": "https://ruang-digital-eta.vercel.app/",
     "versi": null,
     "apk": null,
@@ -24,7 +24,7 @@
     "tanggal": "2026-10-10"
   },
   "1488399845": {
-    "bintang": 0,
+    "bintang": 1,
     "web": null,
     "versi": "1.1.44",
     "apk": "https://github.com/musa-cmyk/konverta/releases/latest/download/Konverta.apk",
@@ -32,7 +32,7 @@
     "tanggal": "2026-12-25"
   },
   "1489424765": {
-    "bintang": 0,
+    "bintang": 1,
     "web": "https://desktop-gold-theta.vercel.app/",
     "versi": "1.0.52",
     "apk": "https://github.com/musa-cmyk/ambilin/releases/latest/download/Ambilin.apk",
@@ -40,7 +40,7 @@
     "tanggal": "2026-12-24"
   },
   "1504550406": {
-    "bintang": 0,
+    "bintang": 1,
     "web": null,
     "versi": "1.0.26",
     "apk": "https://github.com/musa-cmyk/artiin/releases/latest/download/Artiin.apk",
@@ -48,7 +48,7 @@
     "tanggal": "2026-12-25"
   },
   "1507410287": {
-    "bintang": 0,
+    "bintang": 1,
     "web": null,
     "versi": null,
     "apk": null,
@@ -56,7 +56,7 @@
     "tanggal": "2026-12-25"
   },
   "1507514226": {
-    "bintang": 0,
+    "bintang": 1,
     "web": "https://musa-cmyk.github.io/pustaka-repo/",
     "versi": null,
     "apk": null,
@@ -64,7 +64,7 @@
     "tanggal": "2026-12-23"
   },
   "1508139644": {
-    "bintang": 0,
+    "bintang": 1,
     "web": "https://musa-cmyk.github.io/pustaka-guru/",
     "versi": null,
     "apk": null,
@@ -72,7 +72,7 @@
     "tanggal": "2026-12-25"
   },
   "1508320838": {
-    "bintang": 0,
+    "bintang": 1,
     "web": "https://musa-cmyk.github.io/bedugin/",
     "versi": null,
     "apk": null,
@@ -80,7 +80,7 @@
     "tanggal": "2026-12-25"
   },
   "1508827857": {
-    "bintang": 0,
+    "bintang": 1,
     "web": "https://musa-cmyk.github.io/jaitke/",
     "versi": null,
     "apk": null,
@@ -88,7 +88,7 @@
     "tanggal": "2026-12-24"
   },
   "1510019884": {
-    "bintang": 0,
+    "bintang": 1,
     "web": null,
     "versi": "1.0.19",
     "apk": "https://github.com/musa-cmyk/sundry/releases/latest/download/Olahin.apk",
@@ -96,7 +96,7 @@
     "tanggal": "2026-12-25"
   },
   "1510087505": {
-    "bintang": 0,
+    "bintang": 1,
     "web": null,
     "versi": "1.0.16",
     "apk": "https://github.com/musa-cmyk/kuasin/releases/latest/download/Kuasin.apk",
@@ -104,7 +104,7 @@
     "tanggal": "2026-12-25"
   },
   "1510406085": {
-    "bintang": 0,
+    "bintang": 1,
     "web": null,
     "versi": "1.0.11",
     "apk": "https://github.com/musa-cmyk/lakubun/releases/latest/download/Lakubun.apk",
@@ -112,7 +112,7 @@
     "tanggal": "2026-12-25"
   },
   "1510458820": {
-    "bintang": 0,
+    "bintang": 1,
     "web": null,
     "versi": null,
     "apk": null,
@@ -120,7 +120,7 @@
     "tanggal": "2026-12-25"
   },
   "1510837319": {
-    "bintang": 0,
+    "bintang": 1,
     "web": null,
     "versi": null,
     "apk": null,
@@ -128,8 +128,8 @@
     "tanggal": "2026-12-25"
   },
   "1511218191": {
-    "bintang": 0,
-    "web": null,
+    "bintang": 1,
+    "web": "https://musa-cmyk.github.io/capy-journal/",
     "versi": null,
     "apk": null,
     "windows": null,

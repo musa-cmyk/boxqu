@@ -10,5 +10,8 @@
   "ikon": "kuasin.svg",
   "urutan": 6,
   "ditambahkan": "2026-12-25",
-  "ikonSementara": true
+  "ikonAsal": {
+    "jalur": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+    "sidik": "fc612dbe74dc1db6"
+  }
 }

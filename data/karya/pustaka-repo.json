@@ -10,5 +10,8 @@
   "ikon": "pustaka-repo.svg",
   "urutan": 15,
   "ditambahkan": "2026-12-25",
-  "ikonSementara": true
+  "ikonAsal": {
+    "jalur": "public/ikon/ikon.svg",
+    "sidik": "b14e69194e3bbb2e"
+  }
 }

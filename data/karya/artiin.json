@@ -10,5 +10,8 @@
   "ikon": "artiin.svg",
   "urutan": 8,
   "ditambahkan": "2026-12-25",
-  "ikonSementara": true
+  "ikonAsal": {
+    "jalur": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+    "sidik": "afdc749c48fa4966"
+  }
 }

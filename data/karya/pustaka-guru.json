@@ -10,5 +10,8 @@
   "ikon": "pustaka-guru.svg",
   "urutan": 1,
   "ditambahkan": "2026-12-25",
-  "ikonSementara": true
+  "ikonAsal": {
+    "jalur": "public/ikon/ikon.svg",
+    "sidik": "829c191b4283dd2f"
+  }
 }

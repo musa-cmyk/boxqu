@@ -11,5 +11,9 @@
   "urutan": 12,
   "ditambahkan": "2026-12-25",
   "tombol": false,
-  "ikonJalur": "apps/public-web/public/brand/logo-putra-sr.png"
+  "ikonJalur": "apps/public-web/public/brand/logo-putra-sr.png",
+  "ikonAsal": {
+    "jalur": "apps/public-web/public/brand/logo-putra-sr.png",
+    "sidik": "f96662736061aa5f"
+  }
 }

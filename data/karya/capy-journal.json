@@ -5,7 +5,11 @@
   "penjelasan": "Aplikasi jurnal hias dengan stiker, foto, dan maskot kapibara. Karyanya bisa dicetak. Masih dikerjakan.",
   "platform": [],
   "rak": "baru",
-  "ikon": null,
+  "ikon": "capy-journal.svg",
   "urutan": 17,
-  "ditambahkan": "2026-12-25"
+  "ditambahkan": "2026-12-25",
+  "ikonAsal": {
+    "jalur": "public/ikon.svg",
+    "sidik": "4e4a456d96852422"
+  }
 }
