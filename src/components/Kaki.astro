@@ -1,0 +1,24 @@
+---
+import Ikon from './Ikon.astro';
+import situs from '../situs.mjs';
+const b = situs.dasar;
+---
+<footer class="bawah">
+  <p>by <a href={`${b}tentang/#pembuat`}>{situs.pembuat}</a></p>
+  <ul>
+    <li><a href={`${b}tentang/`}>Tentang</a></li>
+    <li><a href={`${b}tentang/#dukung`}>Dukung</a></li>
+    <li><a href={situs.github}>Kode sumber</a></li>
+    <li><button id="pasang" type="button" hidden>Pasang aplikasi</button></li>
+  </ul>
+</footer>
+<dialog id="panel-info" aria-labelledby="judul-info">
+  <div class="kepala-dialog"><h2 id="judul-info">Pemberitahuan</h2><button class="tombol-ikon" type="button" data-tutup aria-label="Tutup"><Ikon nama="x" /></button></div>
+  <div id="daftar-info"><p class="redup">Belum ada pemberitahuan.</p></div>
+  <button class="tombol" id="periksa-info" type="button"><Ikon nama="refresh-cw" ukuran={16} />Periksa sekarang</button>
+</dialog>
+<aside id="ajakan-dukung" hidden aria-label="Ajakan mendukung">
+  <p><strong>Suka karya-karya ini?</strong> Dukunganmu membantu semuanya tetap gratis dan tanpa iklan.</p>
+  <div><a class="tombol utama" href={`${b}tentang/#dukung`} data-pilih="tidak">Dukung</a><button class="tombol" type="button" data-pilih="nanti">Nanti saja</button><button class="tombol polos" type="button" data-pilih="tidak">Jangan tampilkan lagi</button></div>
+</aside>
+<script>import '../scripts/umum.js';</script>

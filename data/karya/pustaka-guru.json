@@ -1,0 +1,13 @@
+{
+  "id": null,
+  "repo": "musa-cmyk/pustaka-guru",
+  "judul": "Pustaka Guru",
+  "penjelasan": "Tempat mencari dan berbagi administrasi, game kelas, media, dan ide mengajar untuk guru umum maupun diniyah.",
+  "platform": [
+    "Web"
+  ],
+  "rak": "sekolah",
+  "ikon": "pustaka-guru.svg",
+  "urutan": 1,
+  "ditambahkan": "2026-12-25"
+}

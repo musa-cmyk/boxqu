@@ -1,0 +1,14 @@
+{
+  "id": null,
+  "repo": "musa-cmyk/konverta",
+  "judul": "Konverta",
+  "penjelasan": "Mengubah format video, audio, foto, dan PDF, juga merapikan foto dokumen menjadi scan.",
+  "platform": [
+    "Android",
+    "Windows"
+  ],
+  "rak": "alat-harian",
+  "ikon": "konverta.svg",
+  "urutan": 4,
+  "ditambahkan": "2026-12-25"
+}

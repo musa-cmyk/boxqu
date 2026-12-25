@@ -1,0 +1,13 @@
+{
+  "id": null,
+  "repo": "musa-cmyk/wovenote",
+  "judul": "Wovenote",
+  "penjelasan": "Menyimpan momen keluarga dan catatan harian lewat ketikan, foto, atau suara.",
+  "platform": [
+    "Android"
+  ],
+  "rak": "keluarga-dan-ibadah",
+  "ikon": "wovenote.svg",
+  "urutan": 13,
+  "ditambahkan": "2026-12-25"
+}

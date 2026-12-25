@@ -1,0 +1,13 @@
+{
+  "id": null,
+  "repo": "musa-cmyk/artiin",
+  "judul": "Artiin",
+  "penjelasan": "Menerjemahkan dokumen, komik, gambar, dan isi layar ke 59 bahasa, bisa tanpa internet.",
+  "platform": [
+    "Android"
+  ],
+  "rak": "alat-harian",
+  "ikon": "artiin.svg",
+  "urutan": 8,
+  "ditambahkan": "2026-12-25"
+}

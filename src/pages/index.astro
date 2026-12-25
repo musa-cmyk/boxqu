@@ -1,0 +1,41 @@
+---
+import Alat from '../components/Alat.astro';
+import Kaki from '../components/Kaki.astro';
+import Kardus from '../components/Kardus.astro';
+import Terbuka from '../components/Terbuka.astro';
+import Dasar from '../layouts/Dasar.astro';
+import { karya, rak } from '../lib/data.mjs';
+import situs from '../situs.mjs';
+---
+<Dasar beranda>
+  <section class="gudang" id="gudang" aria-label="Kardus tertutup">
+    <Kardus />
+    <div id="ajakan"><h1>Semua karya {situs.pembuat}</h1><p>{karya.length} karya di {rak.length} rak</p><button class="tombol utama besar" id="buka" type="button">Buka kardus</button></div>
+  </section>
+  <div class="isi wadah" id="isi">
+    <header class="atas">
+      <button class="merek" id="tutup" type="button" aria-label={`${situs.nama}, tutup kardus`} title="Tutup kardus"><Terbuka /><b>{situs.nama}</b></button>
+      <div class="alat"><Alat /></div>
+      <input id="cari" type="search" placeholder="Cari karya" aria-label="Cari karya" autocomplete="off" />
+    </header>
+    <main id="rak">
+      {rak.map((r) => (
+        <section class="rak" aria-labelledby={`rak-${r.id}`}>
+          <h2 id={`rak-${r.id}`}>{r.nama}</h2>
+          <div class="baris">
+            {r.isi.map((k) => (
+              <a class="karya" href={k.alamat} target="_blank" rel="noopener" data-buka data-cari={[k.judul, k.penjelasan, k.platform.join(' '), r.nama, k.repo.split('/')[1]].join(' ').toLowerCase()}>
+                <span class:list={['gambar', { inisial: k.inisial }]}>{k.gambar ? <img src={k.gambar} alt="" width="84" height="84" /> : k.inisial}</span>
+                <span class="papan"></span>
+                <span class="kartu"><h3>{k.judul}</h3><p>{k.penjelasan}</p><small><span>{k.platform.join(', ').replace('Windows', 'PC')}</span><u>Buka repo</u></small></span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p class="kosong" id="kosong" role="status" hidden>Tidak ada karya yang cocok. Coba kata lain, misalnya “foto” atau “guru”.</p>
+    </main>
+    <Kaki />
+  </div>
+  <script>import '../scripts/kardus.js';</script>
+</Dasar>

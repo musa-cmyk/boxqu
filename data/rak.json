@@ -1,0 +1,7 @@
+[
+  { "id": "sekolah", "nama": "Sekolah" },
+  { "id": "alat-harian", "nama": "Alat harian" },
+  { "id": "usaha-dan-keuangan", "nama": "Usaha dan keuangan" },
+  { "id": "keluarga-dan-ibadah", "nama": "Keluarga dan ibadah" },
+  { "id": "pustaka-dan-studio", "nama": "Pustaka dan studio" }
+]

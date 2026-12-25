@@ -1,0 +1,13 @@
+{
+  "id": null,
+  "repo": "musa-cmyk/sundry",
+  "judul": "Olahin",
+  "penjelasan": "173 alat untuk gambar, PDF, video, audio, dan teks. Semuanya jalan di HP tanpa internet.",
+  "platform": [
+    "Android"
+  ],
+  "rak": "alat-harian",
+  "ikon": "sundry.svg",
+  "urutan": 5,
+  "ditambahkan": "2026-12-25"
+}

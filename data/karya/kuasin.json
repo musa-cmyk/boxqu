@@ -1,0 +1,13 @@
+{
+  "id": null,
+  "repo": "musa-cmyk/kuasin",
+  "judul": "Kuasin",
+  "penjelasan": "Menyunting foto: memotong, mengatur cahaya, menghapus latar, sampai bekerja dengan layer.",
+  "platform": [
+    "Android"
+  ],
+  "rak": "alat-harian",
+  "ikon": "kuasin.svg",
+  "urutan": 6,
+  "ditambahkan": "2026-12-25"
+}

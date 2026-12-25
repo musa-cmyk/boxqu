@@ -1,0 +1,35 @@
+name: Terbitkan situs
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md", "docs/**"] # README tidak menerbitkan situs
+  schedule:
+    - cron: "43 21 * * *" # 04.43 WIB
+  workflow_dispatch:
+  workflow_call:
+permissions: {}
+concurrency: { group: terbit-situs, cancel-in-progress: false }
+jobs:
+  situs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write, issues: write, pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.pages.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - name: Samakan dengan daftar repo publik
+        run: node scripts/selaras.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: bash scripts/simpan.sh "Samakan daftar karya"
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: dist }
+      - id: pages
+        uses: actions/deploy-pages@v4

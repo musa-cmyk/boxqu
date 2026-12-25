@@ -1,0 +1,46 @@
+name: Atur karya
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+permissions: {}
+jobs:
+  atur:
+    if: >-
+      github.event.sender.login == github.repository_owner && !github.event.issue.pull_request &&
+      startsWith(github.event.issue.title, 'Atur:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write, issues: write }
+    concurrency: { group: atur-karya, cancel-in-progress: false }
+    outputs:
+      terbit: ${{ steps.robot.outputs.terbit }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - id: robot
+        run: node scripts/atur.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - if: steps.robot.outputs.terbit == 'true'
+        run: bash scripts/simpan.sh "Atur karya dari issue #$NOMOR"
+        env:
+          NOMOR: ${{ github.event.issue.number }}
+      - if: steps.robot.outputs.terbit == 'true'
+        run: node scripts/atur.mjs selesai
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PESAN: ${{ steps.robot.outputs.pesan }}
+      - if: failure()
+        run: node scripts/atur.mjs gagal
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CATATAN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  terbitkan:
+    needs: atur
+    if: needs.atur.outputs.terbit == 'true'
+    permissions: { contents: write, issues: write, pages: write, id-token: write }
+    uses: ./.github/workflows/terbit.yml

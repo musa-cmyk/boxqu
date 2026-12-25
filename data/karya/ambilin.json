@@ -1,0 +1,14 @@
+{
+  "id": null,
+  "repo": "musa-cmyk/ambilin",
+  "judul": "Ambilin",
+  "penjelasan": "Mengambil video, audio, dan foto dari YouTube, TikTok, Instagram, dan lainnya.",
+  "platform": [
+    "Android",
+    "Windows"
+  ],
+  "rak": "alat-harian",
+  "ikon": "ambilin.svg",
+  "urutan": 7,
+  "ditambahkan": "2026-12-25"
+}

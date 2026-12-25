@@ -1,0 +1,40 @@
+---
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource/big-shoulders-stencil/latin-800.css';
+import '../styles/utama.css';
+import situs from '../situs.mjs';
+const { judul, deskripsi = situs.slogan, beranda = false } = Astro.props;
+const judulPenuh = judul ? `${judul} · ${situs.nama}` : `${situs.nama}: semua karya ${situs.pembuat}`;
+const b = situs.dasar;
+const alamat = new URL(Astro.url.pathname, situs.asal);
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{judulPenuh}</title>
+    <meta name="description" content={deskripsi} />
+    <meta name="author" content={`${situs.pembuat}, ${situs.brand}`} />
+    <link rel="canonical" href={alamat} />
+    <meta property="og:title" content={judulPenuh} />
+    <meta property="og:description" content={deskripsi} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={situs.nama} />
+    <meta property="og:url" content={alamat} />
+    <meta property="og:image" content={`${situs.alamat}bagikan.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content={situs.terang} />
+    <script is:inline src={`${b}awal.js`} data-beranda={beranda ? '' : undefined}></script>
+    <link rel="icon" href={`${b}favicon.ico`} sizes="32x32" />
+    <link rel="icon" href={`${b}ikon/ikon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${b}ikon/apple-touch-icon.png`} />
+    <meta name="apple-mobile-web-app-title" content={situs.nama} />
+    <link rel="manifest" href={`${b}manifest.webmanifest`} />
+  </head>
+  <body data-dasar={b} data-ajakan={situs.ajakanSetelah}>
+    <slot />
+  </body>
+</html>

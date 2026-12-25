@@ -1,0 +1,13 @@
+{
+  "id": null,
+  "repo": "musa-cmyk/IQRAapp",
+  "judul": "IQRAapp",
+  "penjelasan": "Mencatat setoran dan kehadiran belajar Iqra dan Al-Qur'an, lalu menyusun rapornya.",
+  "platform": [
+    "Android"
+  ],
+  "rak": "sekolah",
+  "ikon": "iqraapp.webp",
+  "urutan": 3,
+  "ditambahkan": "2026-12-25"
+}

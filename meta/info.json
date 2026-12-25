@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "announcements": [
+    {
+      "id": "2026-12-25-selamat-datang",
+      "type": "info",
+      "title": "Selamat datang di BoxQu",
+      "body": "Semua karya sudah tersusun di raknya. Ketuk satu karya untuk masuk ke reponya, atau ketuk logo kardus untuk menutupnya lagi.",
+      "url": "",
+      "date": "2026-12-25",
+      "pinned": false
+    }
+  ],
+  "donation": {
+    "saweria": "https://saweria.co/pixeldev",
+    "trakteer": "",
+    "github": "",
+    "message": "Karya-karya ini gratis dan tanpa iklan. Kalau terbantu, traktir kopi pengembangnya."
+  }
+}
