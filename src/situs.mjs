@@ -1,18 +1,28 @@
-/** Satu-satunya tempat identitas situs. Ubah di sini saja. */
+import { readFileSync } from 'node:fs';
+
+/** Identitas situs. Yang dikosongkan di pengaturan.json diisi dari repo tempat situs ini berada. */
+const atur = JSON.parse(readFileSync('pengaturan.json', 'utf8'));
+const repo = atur.repo || process.env.GITHUB_REPOSITORY || 'nama-kamu/boxqu';
+const [akun, namaRepo] = repo.split('/');
 const situs = {
-  nama: 'BoxQu',
-  slogan: 'Satu kardus berisi semua karya musa-cmyk. Buka, pilih raknya, lalu masuk ke reponya.',
-  repo: 'musa-cmyk/boxqu',
-  asal: 'https://musa-cmyk.github.io',
-  dasar: '/boxqu/',
+  nama: atur.nama || 'BoxQu',
+  repo,
+  akun,
+  pemilik: atur.pemilik || akun,
+  tentang: atur.tentang || '',
+  asal: `https://${akun.toLowerCase()}.github.io`,
+  dasar: namaRepo.toLowerCase() === `${akun}.github.io`.toLowerCase() ? '/' : `/${namaRepo}/`,
+  // Pembuat BoxQu. Wajib tetap tampil di halaman Tentang (lihat NOTICE).
   pembuat: 'musa-cmyk',
   brand: 'Ruang Digital',
+  asli: 'https://github.com/musa-cmyk/boxqu',
   saweria: 'https://saweria.co/pixeldev',
   ajakanSetelah: 10,
   terang: '#ffffff',
-  gelap: '#101a30',
 };
+situs.slogan = `Satu kardus berisi semua karya ${situs.pemilik}. Buka, lalu pilih raknya.`;
 situs.alamat = situs.asal + situs.dasar;
-situs.github = `https://github.com/${situs.repo}`;
+situs.github = `https://github.com/${repo}`;
+situs.milikPembuat = akun.toLowerCase() === situs.pembuat;
 situs.atribusi = `Dibuat oleh ${situs.pembuat} · ${situs.brand}`;
 export default situs;

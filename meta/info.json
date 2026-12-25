@@ -2,6 +2,15 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "2026-12-25-bintang-dan-tombol",
+      "type": "update",
+      "title": "Bintang dan tombol unduh",
+      "body": "Setiap karya sekarang menampilkan jumlah bintang, versi terbaru, dan tombol untuk membuka atau mengunduhnya.",
+      "url": "",
+      "date": "2026-12-25",
+      "pinned": false
+    },
+    {
       "id": "2026-12-25-selamat-datang",
       "type": "info",
       "title": "Selamat datang di BoxQu",

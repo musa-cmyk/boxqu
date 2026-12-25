@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const RAK_BARU = 'baru';
@@ -35,10 +35,13 @@ export function ringkasReadme(md) {
 export function bukaKatalog(dir = 'data') {
   const berkas = (slug) => join(dir, 'karya', `${slug}.json`);
   const jalurRak = join(dir, 'rak.json');
+  const jalurStatistik = join(dir, 'statistik.json');
   return {
-    semua: () => readdirSync(join(dir, 'karya')).filter((b) => b.endsWith('.json')).sort().map((b) => ({ slug: b.slice(0, -5), ...JSON.parse(readFileSync(join(dir, 'karya', b), 'utf8')) })).sort((a, b) => a.urutan - b.urutan),
-    simpan({ slug, ...isi }) { writeFileSync(berkas(slug), `${JSON.stringify(isi, null, 2)}\n`); },
+    semua: () => (existsSync(join(dir, 'karya')) ? readdirSync(join(dir, 'karya')) : []).filter((b) => b.endsWith('.json')).sort().map((b) => ({ slug: b.slice(0, -5), ...JSON.parse(readFileSync(join(dir, 'karya', b), 'utf8')) })).sort((a, b) => a.urutan - b.urutan),
+    simpan({ slug, ...isi }) { mkdirSync(join(dir, 'karya'), { recursive: true }); writeFileSync(berkas(slug), `${JSON.stringify(isi, null, 2)}\n`); },
     hapus(slug, ikon) { rmSync(berkas(slug), { force: true }); if (ikon) rmSync(join(dir, 'ikon', ikon), { force: true }); },
+    statistik: () => (existsSync(jalurStatistik) ? JSON.parse(readFileSync(jalurStatistik, 'utf8')) : {}),
+    simpanStatistik(isi) { writeFileSync(jalurStatistik, `${JSON.stringify(isi, null, 2)}\n`); },
     ada: (slug) => existsSync(berkas(slug)),
     rak: () => JSON.parse(readFileSync(jalurRak, 'utf8')),
     tambahRak(nama) {

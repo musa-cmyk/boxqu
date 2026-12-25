@@ -1,4 +1,5 @@
 ---
+import Ikon from '../components/Ikon.astro';
 import Alat from '../components/Alat.astro';
 import Kaki from '../components/Kaki.astro';
 import Kardus from '../components/Kardus.astro';
@@ -10,7 +11,7 @@ import situs from '../situs.mjs';
 <Dasar beranda>
   <section class="gudang" id="gudang" aria-label="Kardus tertutup">
     <Kardus />
-    <div id="ajakan"><h1>Semua karya {situs.pembuat}</h1><p>{karya.length} karya di {rak.length} rak</p><button class="tombol utama besar" id="buka" type="button">Buka kardus</button></div>
+    <div id="ajakan"><h1>Semua karya {situs.pemilik}</h1><p>{karya.length ? `${karya.length} karya di ${rak.length} rak` : 'Kardusnya masih kosong'}</p><button class="tombol utama besar" id="buka" type="button">Buka kardus</button></div>
   </section>
   <div class="isi wadah" id="isi">
     <header class="atas">
@@ -24,15 +25,24 @@ import situs from '../situs.mjs';
           <h2 id={`rak-${r.id}`}>{r.nama}</h2>
           <div class="baris">
             {r.isi.map((k) => (
-              <a class="karya" href={k.alamat} target="_blank" rel="noopener" data-buka data-cari={[k.judul, k.penjelasan, k.platform.join(' '), r.nama, k.repo.split('/')[1]].join(' ').toLowerCase()}>
-                <span class:list={['gambar', { inisial: k.inisial }]}>{k.gambar ? <img src={k.gambar} alt="" width="84" height="84" /> : k.inisial}</span>
+              <article class="karya" data-cari={[k.judul, k.penjelasan, k.platform.join(' '), r.nama, k.repo.split('/')[1]].join(' ').toLowerCase()}>
+                <div class="atas-papan">
+                  <span class:list={['gambar', { inisial: k.inisial }]}>{k.gambar ? <img src={k.gambar} alt="" width="84" height="84" /> : k.inisial}</span>
+                  <span class:list={['rating', { nol: !k.bintang }]} title={k.bintang ? `${k.bintang.toLocaleString('id-ID')} bintang di GitHub` : 'Belum ada bintang di GitHub'}><Ikon nama="star" ukuran={17} />{k.bintang ? <span>{k.bintang.toLocaleString('id-ID', { notation: k.bintang >= 10000 ? 'compact' : 'standard' })}<span class="baca"> bintang di GitHub</span></span> : <span>Beri bintang</span>}</span>
+                </div>
                 <span class="papan"></span>
-                <span class="kartu"><h3>{k.judul}</h3><p>{k.penjelasan}</p><small><span>{k.platform.join(', ').replace('Windows', 'PC')}</span><u>Buka repo</u></small></span>
-              </a>
+                <div class="kartu">
+                  <h3><a href={k.alamat} target="_blank" rel="noopener" data-buka>{k.judul}</a></h3>
+                  <p>{k.penjelasan}</p>
+                  {k.tombol.length > 0 && <div class="tombol-karya">{k.tombol.map((t) => <a href={t.url} target={t.ikon === 'download' ? undefined : '_blank'} rel="noopener" aria-label={`${t.label}: ${k.judul}`} data-buka><Ikon nama={t.ikon} ukuran={15} />{t.teks}</a>)}</div>}
+                  <small><span class="baris-kaki"><span>{k.platform.join(', ').replace('Windows', 'PC')}</span><u aria-hidden="true">Buka repo</u></span>{k.tanggal && <time datetime={k.iso}>{k.versi ? `Versi ${k.versi}, ` : 'Diperbarui '}{k.tanggal}</time>}</small>
+                </div>
+              </article>
             ))}
           </div>
         </section>
       ))}
+      {!karya.length && <p class="kosong">Belum ada karya di sini. Jalankan <strong>Terbitkan situs</strong> di tab Actions, lalu repo publikmu akan masuk ke rak.</p>}
       <p class="kosong" id="kosong" role="status" hidden>Tidak ada karya yang cocok. Coba kata lain, misalnya “foto” atau “guru”.</p>
     </main>
     <Kaki />

@@ -13,7 +13,7 @@ Dibuat oleh **musa-cmyk · Ruang Digital** · [Dukung pengembangan](https://sawe
 | 1. Ketuk kardusnya | 2. Tunggu isinya keluar | 3. Pilih karya di rak | 4. Atau cari langsung |
 |:---:|:---:|:---:|:---:|
 | <img src="docs/gambar/hp-1.webp" width="200" alt="Kardus tertutup dengan tombol Buka kardus"> | <img src="docs/gambar/hp-2.webp" width="200" alt="Kardus terbuka dan ikon karya melompat keluar"> | <img src="docs/gambar/hp-3.webp" width="200" alt="Rak Sekolah dan Alat harian berisi karya"> | <img src="docs/gambar/hp-4.webp" width="200" alt="Hasil pencarian kata foto"> |
-| Tombol **Buka kardus** juga bisa | Ketuk sekali lagi untuk melewatinya | Ketukan membuka reponya di GitHub | Cari nama atau kegunaannya |
+| Tombol **Buka kardus** juga bisa | Ketuk sekali lagi untuk melewatinya | Ketuk kartunya untuk ke repo, atau tombolnya untuk membuka dan mengunduh | Cari nama atau kegunaannya |
 
 Untuk menutup kardus lagi, ketuk logonya di kiri atas.
 
@@ -30,6 +30,9 @@ Tema gelap mengikuti pengaturan perangkat, dan bisa diganti lewat tombol di kana
 | Fitur | Keterangan |
 |---|---|
 | Rak karya | Setiap karya punya judul, penjelasan, dan tombol ke reponya |
+| Bintang | Jumlah bintang GitHub tampil di samping ikon karya |
+| Buka dan unduh | Tombol menuju situsnya, APK, atau pemasang Windows dari rilis resmi terbaru |
+| Versi dan tanggal | Terisi sendiri dari rilis atau perubahan terakhir |
 | Mengisi sendiri | Repo publik baru masuk rak "Baru masuk", diperiksa sekali sehari |
 | Hanya yang publik | Repo private tidak ditampilkan. Repo yang diubah menjadi private hilang pada pemeriksaan berikutnya |
 | Tanpa internet | Kardus tetap bisa dibuka setelah pernah dikunjungi |
@@ -58,7 +61,11 @@ Tema gelap mengikuti pengaturan perangkat, dan bisa diganti lewat tombol di kana
 | `/rak-baru Nama rak` | Membuat rak baru dan menaruh karya di sana |
 | `/judul Judul` | Mengganti judul |
 | `/penjelasan Isi` | Mengganti penjelasan |
+| `/tautan https://...` | Mengganti alamat tombol Buka |
+| `/tautan mati` | Menghilangkan semua tombol, misalnya untuk aplikasi khusus klien. `/tautan nyala` mengembalikannya |
 | `/sembunyi` | Menyembunyikan karya. Tampilkan lagi dengan `/rak` |
+
+Untuk menyusun beberapa karya sekaligus, buat issue berjudul `Atur: semua`, lalu tulis misalnya `/rak Alat harian: konverta, artiin`.
 
 <details>
 <summary><b>Pengaturan, pengumuman, dan pengembangan</b></summary>
@@ -69,6 +76,7 @@ Tema gelap mengikuti pengaturan perangkat, dan bisa diganti lewat tombol di kana
 - **Pengumuman lonceng:** tambahkan di `meta/info.json`. Jenisnya `info`, `update`, atau `penting`.
 - **Ikon karya:** simpan di `data/ikon/`, lalu tulis nama berkasnya di `data/karya/<nama>.json`. Tanpa ikon, yang tampil inisialnya.
 - **Menjalankan di komputer:** `npm install`, lalu `npm run dev`. Uji dengan `npm test`.
+- **Memperbarui template:** jalankan `node scripts/buat-template.mjs <folder boxqu-template>`, lalu unggah hasilnya.
 - **Memperbarui gambar README:** jalankan `docs/gambar/potret.py` setiap kali tampilan berubah.
 
 </details>

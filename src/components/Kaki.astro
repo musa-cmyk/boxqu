@@ -4,7 +4,7 @@ import situs from '../situs.mjs';
 const b = situs.dasar;
 ---
 <footer class="bawah">
-  <p>by <a href={`${b}tentang/#pembuat`}>{situs.pembuat}</a></p>
+  <p>{!situs.milikPembuat && 'BoxQu '}by <a href={`${b}tentang/#pembuat`}>{situs.pembuat}</a></p>
   <ul>
     <li><a href={`${b}tentang/`}>Tentang</a></li>
     <li><a href={`${b}tentang/#dukung`}>Dukung</a></li>
@@ -18,7 +18,7 @@ const b = situs.dasar;
   <button class="tombol" id="periksa-info" type="button"><Ikon nama="refresh-cw" ukuran={16} />Periksa sekarang</button>
 </dialog>
 <aside id="ajakan-dukung" hidden aria-label="Ajakan mendukung">
-  <p><strong>Suka karya-karya ini?</strong> Dukunganmu membantu semuanya tetap gratis dan tanpa iklan.</p>
+  <p>{situs.milikPembuat ? <><strong>Suka karya-karya ini?</strong> Dukunganmu membantu semuanya tetap gratis dan tanpa iklan.</> : <><strong>Suka BoxQu?</strong> Dukunganmu membantu pembuatnya mengembangkan kardus ini.</>}</p>
   <div><a class="tombol utama" href={`${b}tentang/#dukung`} data-pilih="tidak">Dukung</a><button class="tombol" type="button" data-pilih="nanti">Nanti saja</button><button class="tombol polos" type="button" data-pilih="tidak">Jangan tampilkan lagi</button></div>
 </aside>
 <script>import '../scripts/umum.js';</script>

@@ -1,6 +1,7 @@
 import { appendFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buatGitHub } from './lib/github.mjs';
+import { bacaStatistik } from './lib/statistik.mjs';
 import { RAK_BARU, buatJudul, buatSlug, bukaKatalog, rapikan, ringkasReadme } from './lib/katalog.mjs';
 
 /** Semua repo publik milik pemilik. null bila daftarnya tidak lengkap, supaya tidak ada karya yang terhapus karena gangguan. */
@@ -19,7 +20,14 @@ const pesanBaru = (karya, rak) => [
   `[${karya.judul}](https://github.com/${karya.repo}) sudah tampil di rak **Baru masuk**. Balas issue ini untuk menaruhnya di rak yang tepat, misalnya:`, '',
   '```', `/rak ${rak[0]?.nama ?? 'Sekolah'}`, '/penjelasan Tulis kegunaannya dalam satu atau dua kalimat.', '```', '',
   `Rak yang ada: ${rak.map((r) => r.nama).join(', ')}.`, '',
-  'Perintah lain: `/rak-baru Nama rak`, `/judul Judul baru`, `/sembunyi`.',
+  'Perintah lain: `/rak-baru Nama rak`, `/judul Judul baru`, `/tautan https://alamat-aplikasinya`, `/tautan mati`, `/sembunyi`.',
+].join('\n');
+
+const pesanBanyak = (karya, rak) => [
+  `${karya.length} karya baru sudah tampil di rak **Baru masuk**. Balas issue ini untuk menyusunnya, satu baris untuk satu rak:`, '',
+  '```', `/rak ${rak[0]?.nama ?? 'Alat'}: ${karya.slice(0, 2).map((k) => k.slug).join(', ')}`, `/rak-baru Nama rak: ${karya[2].slug}`, `/sembunyi ${karya[3].slug}`, '```', '',
+  `Rak yang ada: ${rak.map((r) => r.nama).join(', ')}.`, '', `Karya baru: ${karya.map((k) => `\`${k.slug}\``).join(', ')}.`, '',
+  'Untuk mengganti judul atau penjelasan, buat issue berjudul `Atur: nama-repo` lalu tulis `/judul Judul baru` atau `/penjelasan Isinya`.',
 ].join('\n');
 
 /** Menyamakan data dengan daftar repo publik. */
@@ -62,8 +70,19 @@ export async function selaraskan({ gh, dir, pemilik, repoIni, hariIni }) {
     const karya = { slug, id: repo.id, repo: repo.full_name, judul: buatJudul(repo.name), penjelasan: penjelasan || 'Belum ada penjelasan.', platform: [], rak: RAK_BARU, ikon: null, urutan, ditambahkan: hariIni };
     katalog.simpan(karya);
     hasil.baru.push(karya);
-    await gh('POST', `/repos/${repoIni}/issues`, { title: `Atur: ${repo.name}`, body: pesanBaru(karya, katalog.rak()), assignees: [pemilik] });
   }
+  const kirim = (title, body) => gh('POST', `/repos/${repoIni}/issues`, { title, body, assignees: [pemilik] });
+  if (hasil.baru.length > 3) await kirim('Atur: semua', pesanBanyak(hasil.baru, katalog.rak()));
+  else for (const k of hasil.baru) await kirim(`Atur: ${k.repo.split('/')[1]}`, pesanBaru(k, katalog.rak()));
+
+  const lama = katalog.statistik();
+  const statistik = {};
+  for (const k of katalog.semua()) {
+    const repo = publik.find((r) => r.id === k.id);
+    if (repo) statistik[k.id] = await bacaStatistik(gh, repo, lama[k.id]);
+    else if (lama[k.id]) statistik[k.id] = lama[k.id];
+  }
+  if (JSON.stringify(statistik) !== JSON.stringify(lama)) katalog.simpanStatistik(statistik);
   return hasil;
 }
 

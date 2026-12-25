@@ -4,7 +4,7 @@ import '@fontsource/big-shoulders-stencil/latin-800.css';
 import '../styles/utama.css';
 import situs from '../situs.mjs';
 const { judul, deskripsi = situs.slogan, beranda = false } = Astro.props;
-const judulPenuh = judul ? `${judul} · ${situs.nama}` : `${situs.nama}: semua karya ${situs.pembuat}`;
+const judulPenuh = judul ? `${judul} · ${situs.nama}` : `${situs.nama}: semua karya ${situs.pemilik}`;
 const b = situs.dasar;
 const alamat = new URL(Astro.url.pathname, situs.asal);
 ---
@@ -15,7 +15,7 @@ const alamat = new URL(Astro.url.pathname, situs.asal);
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{judulPenuh}</title>
     <meta name="description" content={deskripsi} />
-    <meta name="author" content={`${situs.pembuat}, ${situs.brand}`} />
+    <meta name="author" content={situs.milikPembuat ? `${situs.pembuat}, ${situs.brand}` : situs.pemilik} />
     <link rel="canonical" href={alamat} />
     <meta property="og:title" content={judulPenuh} />
     <meta property="og:description" content={deskripsi} />

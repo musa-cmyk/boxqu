@@ -29,7 +29,7 @@ with sync_playwright() as p:
 <div id="banner"><i></i>{kotak}<h1>BoxQu</h1><p>Semua karya musa-cmyk dalam satu kardus.</p>{bingkai(('laptop', 3), 'lap')}{bingkai(('hp', 1), 'hp')}</div>
 {''.join(f'<div class="langkah" id="hp-{i}">{bingkai(("hp", i), "hp")}</div>' for i in (1, 2, 3, 4))}
 <div class="lebar" id="laptop-buka">{bingkai(('laptop', 2), 'lap')}</div><div class="lebar" id="laptop-gelap">{bingkai(('gelap', 3), 'lap')}</div>
-<div style="height:120px"><span id="tombol-buka">Buka aplikasi</span></div><div id="bagikan"><img src="{data(foto['kardus', 0])}"><h1>BoxQu</h1><p>Semua karya musa-cmyk dalam satu kardus.</p><i></i></div>"""
+<div style="height:120px"><span id="tombol-buka">Buka aplikasi</span></div><div id="bagikan"><img src="{data(foto['kardus', 0])}"><h1>BoxQu</h1><p>Semua karyaku dalam satu kardus.</p><i></i></div>"""
     g = b.new_page(viewport={"width": 1700, "height": 1200}); g.set_content(html); g.evaluate("document.fonts.ready"); g.wait_for_timeout(600)
     for n in ("banner", "hp-1", "hp-2", "hp-3", "hp-4", "laptop-buka", "laptop-gelap", "tombol-buka"): simpan(g.locator(f"#{n}").screenshot(omit_background=True), n)
     Image.open(io.BytesIO(g.locator("#bagikan").screenshot())).convert("RGB").quantize(128).save(akar / "public/bagikan.png")

@@ -25,7 +25,7 @@ function susunGerak() {
   const mulut = m.top + m.height * .42;
   const gambar = $$('.gambar').filter(tampak);
   const papan = $$('.papan').filter(tampak);
-  const kartu = $$('.kartu, .rak h2').filter(tampak);
+  const kartu = $$('.kartu, .rating, .rak h2').filter(tampak);
   const posisi = gambar.map((e) => { const r = e.getBoundingClientRect(); return { dx: x - r.left - r.width / 2, dy: mulut - r.top - r.height / 2 }; });
   const jeda = Math.min(62, 620 / Math.max(1, gambar.length));
   const akhir = 1000 + gambar.length * jeda;

@@ -7,7 +7,7 @@ const katalog = bukaKatalog('data');
 test('setiap karya lengkap dan raknya dikenal', () => {
   const rak = new Set(['baru', ...katalog.rak().map((r) => r.id)]);
   for (const k of katalog.semua()) {
-    assert.match(k.repo, /^musa-cmyk\/[\w.-]+$/, k.slug);
+    assert.match(k.repo, /^[\w-]+\/[\w.-]+$/, k.slug);
     assert.equal(buatSlug(k.repo), k.slug); assert.ok(rak.has(k.rak), `${k.slug}: rak ${k.rak}`); assert.ok(k.judul && k.penjelasan, k.slug);
     if (k.ikon) assert.ok(existsSync(`data/ikon/${k.ikon}`), k.ikon);
   }

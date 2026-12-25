@@ -15,10 +15,10 @@ const lain = [['Trakteer', d.trakteer], ['GitHub Sponsors', d.github]].filter(([
     <header class="atas"><a class="merek" href={`${situs.dasar}#rak`} title="Kembali ke rak"><Terbuka /><b>{situs.nama}</b></a><div class="alat"><Alat /></div></header>
     <main class="prosa">
       <h1>Tentang {situs.nama}</h1>
-      <p class="pengantar">Kardus digital tempat semua karya {situs.pembuat} disimpan dan disusun di rak.</p>
-      <p>Setiap karya punya repo sendiri. {situs.nama} hanya memuat judul, penjelasan, dan jalan menuju ke sana. Repo publik yang baru dibuat masuk sendiri ke rak <strong>Baru masuk</strong>, paling lambat sehari kemudian.</p>
+      <p class="pengantar">Kardus digital tempat semua karya {situs.pemilik} disimpan dan disusun di rak.</p>
+      <p>Setiap karya punya repo sendiri. {situs.nama} memuat judul, penjelasan, dan jalan menuju ke sana. Angka di samping bintang adalah jumlah orang yang memberi bintang di GitHub. Repo publik yang baru dibuat masuk sendiri ke rak <strong>Baru masuk</strong>, paling lambat sehari kemudian.</p>
       <p>Situs ini tidak melacak pengunjung.</p>
-      <section id="pembuat"><h2>Pembuat</h2><p>{situs.atribusi}. Web app ini dirancang dan dikelola oleh seorang guru sekolah dasar.</p><p><a href={situs.github}>{situs.github.replace('https://', '')}</a></p></section>
+      <section id="pembuat"><h2>Pembuat</h2>{!situs.milikPembuat && <p>Isi kardus ini milik <a href={`https://github.com/${situs.akun}`}>{situs.pemilik}</a>.</p>}<p>{situs.milikPembuat ? '' : 'BoxQu '}{situs.milikPembuat ? situs.atribusi : situs.atribusi.replace('Dibuat', 'dibuat')}. {situs.tentang}</p><p><a href={situs.asli}>{situs.asli.replace('https://', '')}</a></p></section>
       <section id="dukung" class="dukung">
         <div><h2>Dukung pengembang</h2><p>{d.message}</p>
           <a class="tombol utama besar" href={d.saweria || situs.saweria} target="_blank" rel="noopener"><Ikon nama="coffee" ukuran={18} />Dukung lewat Saweria</a>
@@ -27,7 +27,7 @@ const lain = [['Trakteer', d.trakteer], ['GitHub Sponsors', d.github]].filter(([
         <img src={`${situs.dasar}qr-saweria.png`} width="656" height="656" alt="Kode QR menuju halaman Saweria" loading="lazy" />
       </section>
       <section><h2>Para pendukung</h2>{pendukung.length ? <ul>{pendukung.map((p) => <li><strong>{p.nama}</strong>{p.pesan && `: ${p.pesan}`}</li>)}</ul> : <p>Belum ada nama di sini. Pendukung yang berkenan disebut namanya akan dicantumkan di bagian ini.</p>}</section>
-      <section><h2>Lisensi</h2><p>Kode berlisensi <a href={`${situs.github}/blob/main/LICENSE`}>GPL-3.0-or-later</a> dengan <a href={`${situs.github}/blob/main/NOTICE`}>ketentuan atribusi</a>. Ikon karya mengikuti lisensi karyanya masing-masing.</p><p>Animasi memakai <a href="https://animejs.com">Anime.js</a> (MIT), ikon tombol dari <a href="https://lucide.dev">Lucide</a> (ISC), serta huruf Instrument Sans dan Big Shoulders Stencil (SIL OFL 1.1).</p></section>
+      <section><h2>Lisensi</h2><p>Kode berlisensi <a href={`${situs.asli}/blob/main/LICENSE`}>GPL-3.0-or-later</a> dengan <a href={`${situs.asli}/blob/main/NOTICE`}>ketentuan atribusi</a>. Ikon karya mengikuti lisensi karyanya masing-masing.</p><p>Animasi memakai <a href="https://animejs.com">Anime.js</a> (MIT), ikon tombol dari <a href="https://lucide.dev">Lucide</a> (ISC), serta huruf Instrument Sans dan Big Shoulders Stencil (SIL OFL 1.1).</p></section>
     </main>
     <Kaki />
   </div>
