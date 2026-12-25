@@ -1,7 +1,7 @@
 import { appendFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buatGitHub } from './lib/github.mjs';
-import { RAK_BARU, buatSlug, bukaKatalog, rapikan, ringkasReadme } from './lib/katalog.mjs';
+import { RAK_BARU, buatJudul, buatSlug, bukaKatalog, rapikan, ringkasReadme } from './lib/katalog.mjs';
 
 /** Semua repo publik milik pemilik. null bila daftarnya tidak lengkap, supaya tidak ada karya yang terhapus karena gangguan. */
 export async function ambilRepo(gh, pemilik) {
@@ -59,7 +59,7 @@ export async function selaraskan({ gh, dir, pemilik, repoIni, hariIni }) {
       if (status === 200 && data?.content) penjelasan = ringkasReadme(Buffer.from(data.content, 'base64').toString('utf8'));
     }
     urutan += 1;
-    const karya = { slug, id: repo.id, repo: repo.full_name, judul: repo.name, penjelasan: penjelasan || 'Belum ada penjelasan.', platform: [], rak: RAK_BARU, ikon: null, urutan, ditambahkan: hariIni };
+    const karya = { slug, id: repo.id, repo: repo.full_name, judul: buatJudul(repo.name), penjelasan: penjelasan || 'Belum ada penjelasan.', platform: [], rak: RAK_BARU, ikon: null, urutan, ditambahkan: hariIni };
     katalog.simpan(karya);
     hasil.baru.push(karya);
     await gh('POST', `/repos/${repoIni}/issues`, { title: `Atur: ${repo.name}`, body: pesanBaru(karya, katalog.rak()), assignees: [pemilik] });

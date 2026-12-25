@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { bacaPerintah, tangani } from '../scripts/atur.mjs';
-import { bukaKatalog, rapikan, ringkasReadme } from '../scripts/lib/katalog.mjs';
+import { buatJudul, bukaKatalog, rapikan, ringkasReadme } from '../scripts/lib/katalog.mjs';
 import { selaraskan } from '../scripts/selaras.mjs';
 
 const contoh = () => { const dir = mkdtempSync(join(tmpdir(), 'boxqu-')); cpSync('tests/contoh', dir, { recursive: true }); return dir; };
@@ -55,6 +55,9 @@ test('repo berganti nama tetap di raknya', async () => {
 test('tanpa deskripsi, penjelasan diambil dari README', async () => {
   const dir = contoh(); const t = tiruan({ daftar: [...LENGKAP, repo(8, 'delta')], readme: '<p align="center"><img src="x"></p>\n\n# Delta\n\n[![b](u)](v)\n\n**Delta** membantu guru [menyusun](x) jadwal pelajaran tanpa bentrok.\n' });
   await jalankan(dir, t); assert.equal(bukaKatalog(dir).semua().find((k) => k.id === 8).penjelasan, 'Delta membantu guru menyusun jadwal pelajaran tanpa bentrok.');
+});
+test('nama repo dirapikan menjadi judul', () => {
+  assert.deepEqual(['capy-journal', 'IQRAapp', 'lapor-tadz-', 'tb_putra'].map(buatJudul), ['Capy Journal', 'IQRAapp', 'Lapor Tadz', 'Tb Putra']);
 });
 test('teks panjang dipotong di akhir kalimat', () => {
   const a = `Kalimat pertama yang cukup panjang untuk dipakai. ${'kata '.repeat(60)}`;

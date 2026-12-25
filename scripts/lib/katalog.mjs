@@ -5,6 +5,12 @@ export const RAK_BARU = 'baru';
 export const buatSlug = (repo) => String(repo).split('/').at(-1).toLowerCase().replace(/[^a-z0-9._-]/g, '-').replace(/^\.+/, '');
 export const buatIdRak = (nama) => nama.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+/** Nama repo menjadi judul: "capy-journal" jadi "Capy Journal". Nama yang sudah berhuruf besar dibiarkan. */
+export function buatJudul(nama) {
+  const kata = nama.replace(/[-_.]+/g, ' ').trim() || nama;
+  return /[A-Z]/.test(kata) ? kata : kata.replace(/(^|\s)\S/g, (h) => h.toUpperCase());
+}
+
 /** Teks polos satu baris. Kalau terlalu panjang, dipotong di akhir kalimat supaya tidak menggantung. */
 export function rapikan(teks, batas = 180) {
   const isi = String(teks ?? '').replace(/<[^>]*>/g, ' ').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]+/g, ' ').replace(/\s+/g, ' ').trim();
