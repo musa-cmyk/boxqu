@@ -42,6 +42,7 @@ export function bukaKatalog(dir = 'data') {
     hapus(slug, ikon) { rmSync(berkas(slug), { force: true }); if (ikon) rmSync(join(dir, 'ikon', ikon), { force: true }); },
     statistik: () => (existsSync(jalurStatistik) ? JSON.parse(readFileSync(jalurStatistik, 'utf8')) : {}),
     simpanStatistik(isi) { writeFileSync(jalurStatistik, `${JSON.stringify(isi, null, 2)}\n`); },
+    simpanIkon(nama, isi, lama) { mkdirSync(join(dir, 'ikon'), { recursive: true }); if (lama && lama !== nama) rmSync(join(dir, 'ikon', lama), { force: true }); writeFileSync(join(dir, 'ikon', nama), isi); },
     ada: (slug) => existsSync(berkas(slug)),
     rak: () => JSON.parse(readFileSync(jalurRak, 'utf8')),
     tambahRak(nama) {

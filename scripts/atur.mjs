@@ -8,7 +8,7 @@ const aman = (teks) => String(teks).replace(/@/g, '@\u200b').replace(/</g, '&lt;
 /** Setiap baris yang diawali garis miring adalah satu perintah. Isi blok kode dan kutipan tidak ikut dibaca. */
 export function bacaPerintah(isi) {
   return String(isi ?? '').replace(/```[\s\S]*?(```|$)/g, '').split(/\r?\n/).flatMap((baris) => {
-    const cocok = baris.trim().match(/^\/(rak-baru|rak|judul|penjelasan|tautan|sembunyi)(?:\s+(.*))?$/i);
+    const cocok = baris.trim().match(/^\/(rak-baru|rak|judul|penjelasan|tautan|ikon|sembunyi)(?:\s+(.*))?$/i);
     return cocok ? [{ nama: cocok[1].toLowerCase(), teks: rapikan(cocok[2], 2000) }] : [];
   });
 }
@@ -49,12 +49,17 @@ export async function tangani({ kejadian, gh, dir }) {
     if (nama === 'sembunyi') { ubah((k) => { k.sembunyi = true; }, 'disembunyikan dari rak'); continue; }
     if (!teks) { keliru.push(`\`/${nama}\` belum diisi.`); continue; }
     if (nama === 'judul') ubah((k) => { k.judul = rapikan(teks, 40); }, `judul: ${rapikan(teks, 40)}`);
-    if (nama === 'penjelasan') ubah((k) => { k.penjelasan = rapikan(teks); }, 'penjelasan diganti');
+    if (nama === 'penjelasan') ubah((k) => { k.penjelasan = rapikan(teks); delete k.penjelasanOtomatis; }, 'penjelasan diganti');
     if (nama === 'tautan') {
       if (/^(mati|nyala)$/i.test(teks)) { const mati = /^mati$/i.test(teks); ubah((k) => { if (mati) k.tombol = false; else { delete k.tombol; delete k.web; } }, `tombol ${mati ? 'dimatikan' : 'dinyalakan'}`); continue; }
       let alamat; try { alamat = new URL(teks); } catch { /* ditangani di bawah */ }
       if (alamat?.protocol !== 'https:') { keliru.push('Alamat harus diawali `https://`, atau tulis `/tautan mati`.'); continue; }
       ubah((k) => { delete k.tombol; k.web = alamat.href; }, `tombol Buka: ${alamat.href}`);
+    }
+    if (nama === 'ikon') {
+      const otomatis = /^otomatis$/i.test(teks);
+      if (!otomatis && (!/^[\w./ @-]+\.(svg|png|webp|jpe?g)$/i.test(teks) || teks.includes('..'))) { keliru.push('Tulis letak gambarnya di repo, misalnya `/ikon docs/logo.png`, atau `/ikon otomatis`.'); continue; }
+      ubah((k) => { if (otomatis) { delete k.ikonJalur; k.ikonSementara = true; } else k.ikonJalur = teks.replace(/^\/+/, ''); delete k.ikonAsal; }, otomatis ? 'ikon dicari otomatis' : `ikon dari ${teks}`);
     }
     if (nama === 'rak-baru') {
       const id = buatIdRak(teks);

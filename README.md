@@ -33,7 +33,8 @@ Tema gelap mengikuti pengaturan perangkat, dan bisa diganti lewat tombol di kana
 | Bintang | Jumlah bintang GitHub tampil di samping ikon karya |
 | Buka dan unduh | Tombol menuju situsnya, APK, atau pemasang Windows dari rilis resmi terbaru |
 | Versi dan tanggal | Terisi sendiri dari rilis atau perubahan terakhir |
-| Mengisi sendiri | Repo publik baru masuk rak "Baru masuk", diperiksa sekali sehari |
+| Mengisi sendiri | Repo publik baru masuk rak "Baru masuk", diperiksa empat kali sehari |
+| Ikon terbaru | Ikon diambil dari repo karyanya dan ikut berubah saat ikon di repo diganti |
 | Hanya yang publik | Repo private tidak ditampilkan. Repo yang diubah menjadi private hilang pada pemeriksaan berikutnya |
 | Tanpa internet | Kardus tetap bisa dibuka setelah pernah dikunjungi |
 | Ramah gerakan | Animasi dimatikan bila perangkat meminta gerakan dikurangi |
@@ -63,6 +64,7 @@ Tema gelap mengikuti pengaturan perangkat, dan bisa diganti lewat tombol di kana
 | `/penjelasan Isi` | Mengganti penjelasan |
 | `/tautan https://...` | Mengganti alamat tombol Buka |
 | `/tautan mati` | Menghilangkan semua tombol, misalnya untuk aplikasi khusus klien. `/tautan nyala` mengembalikannya |
+| `/ikon docs/logo.png` | Memakai gambar tertentu dari repo karya. `/ikon otomatis` mengembalikannya ke pencarian otomatis |
 | `/sembunyi` | Menyembunyikan karya. Tampilkan lagi dengan `/rak` |
 
 Untuk menyusun beberapa karya sekaligus, buat issue berjudul `Atur: semua`, lalu tulis misalnya `/rak Alat harian: konverta, artiin`.
@@ -72,9 +74,9 @@ Untuk menyusun beberapa karya sekaligus, buat issue berjudul `Atur: semua`, lalu
 
 - **Terbit pertama kali:** Settings → Pages → Source: **GitHub Actions**, lalu Actions → Terbitkan situs → Run workflow.
 - **Memeriksa repo baru sekarang juga:** jalankan workflow yang sama.
-- **Jadwal harian berhenti?** GitHub mematikan jadwal pada repo publik yang lama tanpa aktivitas. Buka tab Actions dan aktifkan lagi.
+- **Jadwal berhenti?** GitHub mematikan jadwal pada repo publik yang lama tanpa aktivitas. Buka tab Actions dan aktifkan lagi.
 - **Pengumuman lonceng:** tambahkan di `meta/info.json`. Jenisnya `info`, `update`, atau `penting`.
-- **Ikon karya:** simpan di `data/ikon/`, lalu tulis nama berkasnya di `data/karya/<nama>.json`. Tanpa ikon, yang tampil inisialnya.
+- **Ikon karya:** robot mencari ikon aplikasi Android atau berkas seperti `public/ikon.svg` dan `icon-512.png` di repo karya. Ikon bawaan Android Studio dilewati. Tanpa ikon, yang tampil inisialnya.
 - **Menjalankan di komputer:** `npm install`, lalu `npm run dev`. Uji dengan `npm test`.
 - **Memperbarui template:** jalankan `node scripts/buat-template.mjs <folder boxqu-template>`, lalu unggah hasilnya.
 - **Memperbarui gambar README:** jalankan `docs/gambar/potret.py` setiap kali tampilan berubah.

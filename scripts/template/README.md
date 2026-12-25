@@ -50,10 +50,10 @@ Robot mengirim issue saat menemukan repo baru. Balas issue itu dari HP atau lapt
 ## Yang bisa diganti
 
 - **Nama:** isi `nama` dan `pemilik` di `pengaturan.json`. Kalau dikosongkan, namanya BoxQu dan pemiliknya nama akunmu.
-- **Ikon karya:** simpan gambarnya di `data/ikon/`, lalu tulis nama berkasnya di `data/karya/<nama>.json`. Tanpa ikon, yang tampil inisialnya.
+- **Ikon karya:** dicari otomatis di repo karyanya. Untuk memilih sendiri, pakai `/ikon letak/gambar.png` di issue `Atur: nama-repo`.
 - **Pengumuman lonceng:** tulis di `meta/info.json`.
 
-Hanya repo publik yang ditampilkan. Fork tidak ikut masuk. Robot memeriksa sekali sehari.
+Hanya repo publik yang ditampilkan. Fork tidak ikut masuk. Robot memeriksa empat kali sehari.
 
 ## Lisensi
 

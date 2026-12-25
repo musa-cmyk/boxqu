@@ -2,6 +2,15 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "2026-12-25-ikon-otomatis",
+      "type": "update",
+      "title": "Ikon ikut terbarui",
+      "body": "Ikon di rak sekarang mengikuti ikon di repo karyanya. Kalau ikonnya diganti, rak ikut berubah.",
+      "url": "",
+      "date": "2026-12-25",
+      "pinned": false
+    },
+    {
       "id": "2026-12-25-bintang-dan-tombol",
       "type": "update",
       "title": "Bintang dan tombol unduh",

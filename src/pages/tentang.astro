@@ -16,7 +16,7 @@ const lain = [['Trakteer', d.trakteer], ['GitHub Sponsors', d.github]].filter(([
     <main class="prosa">
       <h1>Tentang {situs.nama}</h1>
       <p class="pengantar">Kardus digital tempat semua karya {situs.pemilik} disimpan dan disusun di rak.</p>
-      <p>Setiap karya punya repo sendiri. {situs.nama} memuat judul, penjelasan, dan jalan menuju ke sana. Angka di samping bintang adalah jumlah orang yang memberi bintang di GitHub. Repo publik yang baru dibuat masuk sendiri ke rak <strong>Baru masuk</strong>, paling lambat sehari kemudian.</p>
+      <p>Setiap karya punya repo sendiri. {situs.nama} memuat judul, penjelasan, dan jalan menuju ke sana. Angka di samping bintang adalah jumlah orang yang memberi bintang di GitHub. Repo publik yang baru dibuat masuk sendiri ke rak <strong>Baru masuk</strong>, dan ikon, versi, serta bintangnya ikut diperbarui. Pemeriksaannya empat kali sehari.</p>
       <p>Situs ini tidak melacak pengunjung.</p>
       <section id="pembuat"><h2>Pembuat</h2>{!situs.milikPembuat && <p>Isi kardus ini milik <a href={`https://github.com/${situs.akun}`}>{situs.pemilik}</a>.</p>}<p>{situs.milikPembuat ? '' : 'BoxQu '}{situs.milikPembuat ? situs.atribusi : situs.atribusi.replace('Dibuat', 'dibuat')}. {situs.tentang}</p><p><a href={situs.asli}>{situs.asli.replace('https://', '')}</a></p></section>
       <section id="dukung" class="dukung">

@@ -10,5 +10,9 @@
   "ikon": "iqraapp.webp",
   "urutan": 3,
   "ditambahkan": "2026-12-25",
-  "tombol": false
+  "tombol": false,
+  "ikonAsal": {
+    "jalur": "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+    "sidik": "5ec77b246e9a6ac9"
+  }
 }

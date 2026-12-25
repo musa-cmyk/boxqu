@@ -1,6 +1,7 @@
 import { appendFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buatGitHub } from './lib/github.mjs';
+import { ambilIkon } from './lib/ikon.mjs';
 import { bacaStatistik } from './lib/statistik.mjs';
 import { RAK_BARU, buatJudul, buatSlug, bukaKatalog, rapikan, ringkasReadme } from './lib/katalog.mjs';
 
@@ -14,6 +15,35 @@ export async function ambilRepo(gh, pemilik) {
     if (data.length < 100) return semua.length ? semua : null;
   }
   return null;
+}
+
+/** Deskripsi repo, atau kalimat pertama README bila deskripsinya kosong. */
+async function bacaPenjelasan(gh, repo) {
+  const deskripsi = rapikan(repo.description);
+  if (deskripsi) return deskripsi;
+  const { status, data } = await gh('GET', `/repos/${repo.full_name}/readme`);
+  return status === 200 && data?.content ? ringkasReadme(Buffer.from(data.content, 'base64').toString('utf8')) : '';
+}
+
+/** Memperbarui ikon dan penjelasan otomatis. Yang ditulis atau dipasang pemilik sendiri tidak disentuh. */
+async function segarkan({ gh, katalog, karya, repo }) {
+  let berubah = false;
+  if (karya.penjelasanOtomatis) {
+    const isi = await bacaPenjelasan(gh, repo);
+    if (isi && isi !== karya.penjelasan) { karya.penjelasan = isi; berubah = true; }
+  }
+  if (!karya.ikon || karya.ikonAsal || karya.ikonSementara || karya.ikonJalur) {
+    const ikon = await ambilIkon(gh, repo, karya.ikonAsal, karya.ikonJalur);
+    if (ikon.aksi === 'baru') {
+      const nama = `${karya.slug}.${ikon.akhiran}`;
+      katalog.simpanIkon(nama, ikon.isi, karya.ikon);
+      Object.assign(karya, { ikon: nama, ikonAsal: { jalur: ikon.jalur, sidik: ikon.sidik } });
+      delete karya.ikonSementara;
+      berubah = true;
+    }
+  }
+  if (berubah) katalog.simpan(karya);
+  return berubah;
 }
 
 const pesanBaru = (karya, rak) => [
@@ -33,11 +63,11 @@ const pesanBanyak = (karya, rak) => [
 /** Menyamakan data dengan daftar repo publik. */
 export async function selaraskan({ gh, dir, pemilik, repoIni, hariIni }) {
   const daftar = await ambilRepo(gh, pemilik);
-  if (!daftar) return { gangguan: true, baru: [], hilang: 0, berubah: 0 };
+  if (!daftar) return { gangguan: true, baru: [], hilang: 0, berubah: 0, segar: 0 };
   const katalog = bukaKatalog(dir);
   const lewati = new Set([repoIni.toLowerCase(), `${pemilik}/${pemilik}`.toLowerCase(), `${pemilik}/.github`.toLowerCase()]);
   const publik = daftar.filter((r) => !r.private && !r.fork && !lewati.has(r.full_name.toLowerCase()));
-  const hasil = { gangguan: false, baru: [], hilang: 0, berubah: 0 };
+  const hasil = { gangguan: false, baru: [], hilang: 0, berubah: 0, segar: 0 };
   const cocok = new Set();
 
   for (const karya of katalog.semua()) {
@@ -61,13 +91,9 @@ export async function selaraskan({ gh, dir, pemilik, repoIni, hariIni }) {
   for (const repo of publik) {
     const slug = buatSlug(repo.full_name);
     if (cocok.has(repo.id) || katalog.ada(slug)) continue;
-    let penjelasan = rapikan(repo.description);
-    if (!penjelasan) {
-      const { status, data } = await gh('GET', `/repos/${repo.full_name}/readme`);
-      if (status === 200 && data?.content) penjelasan = ringkasReadme(Buffer.from(data.content, 'base64').toString('utf8'));
-    }
+    const penjelasan = await bacaPenjelasan(gh, repo);
     urutan += 1;
-    const karya = { slug, id: repo.id, repo: repo.full_name, judul: buatJudul(repo.name), penjelasan: penjelasan || 'Belum ada penjelasan.', platform: [], rak: RAK_BARU, ikon: null, urutan, ditambahkan: hariIni };
+    const karya = { slug, id: repo.id, repo: repo.full_name, judul: buatJudul(repo.name), penjelasan: penjelasan || 'Belum ada penjelasan.', penjelasanOtomatis: true, platform: [], rak: RAK_BARU, ikon: null, urutan, ditambahkan: hariIni };
     katalog.simpan(karya);
     hasil.baru.push(karya);
   }
@@ -79,7 +105,7 @@ export async function selaraskan({ gh, dir, pemilik, repoIni, hariIni }) {
   const statistik = {};
   for (const k of katalog.semua()) {
     const repo = publik.find((r) => r.id === k.id);
-    if (repo) statistik[k.id] = await bacaStatistik(gh, repo, lama[k.id]);
+    if (repo) { statistik[k.id] = await bacaStatistik(gh, repo, lama[k.id]); if (await segarkan({ gh, katalog, karya: k, repo })) hasil.segar += 1; }
     else if (lama[k.id]) statistik[k.id] = lama[k.id];
   }
   if (JSON.stringify(statistik) !== JSON.stringify(lama)) katalog.simpanStatistik(statistik);
@@ -90,6 +116,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const repoIni = process.env.GITHUB_REPOSITORY;
   const hasil = await selaraskan({ gh: buatGitHub({ token: process.env.GITHUB_TOKEN }), dir: 'data', pemilik: repoIni.split('/')[0], repoIni, hariIni: new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10) });
   if (hasil.gangguan) console.log('::warning::Daftar repo belum bisa dibaca. Data terakhir tetap dipakai.');
-  console.log(`Baru: ${hasil.baru.length}, hilang: ${hasil.hilang}, diperbarui: ${hasil.berubah}`);
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `berubah=${hasil.baru.length + hasil.hilang + hasil.berubah > 0}\n`);
+  console.log(`Baru: ${hasil.baru.length}, hilang: ${hasil.hilang}, ganti nama: ${hasil.berubah}, ikon atau penjelasan baru: ${hasil.segar}`);
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `berubah=${hasil.baru.length + hasil.hilang + hasil.berubah + hasil.segar > 0}\n`);
 }
