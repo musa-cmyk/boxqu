@@ -9,7 +9,7 @@ def simpan(b, nama): Image.open(io.BytesIO(b)).save(sini / f"{nama}.webp", quali
 with sync_playwright() as p:
     b = p.chromium.launch(); foto = {}
     for nama, w, h, tema in (("hp", 390, 780, "light"), ("laptop", 1280, 800, "light"), ("gelap", 1280, 800, "dark")):
-        g = b.new_context(viewport={"width": w, "height": h}, color_scheme=tema, device_scale_factor=2 if nama == "hp" else 1.5).new_page()
+        g = b.new_context(viewport={"width": w, "height": h}, color_scheme=tema, device_scale_factor=2 if nama == "hp" else 1.5, is_mobile=nama == "hp").new_page()
         g.goto(URL, wait_until="networkidle"); foto[nama, 1] = g.screenshot()
         if nama == "laptop": g.add_style_tag(content=".tanpa .bayang{display:none}"); g.evaluate("document.body.classList.add('tanpa')"); k = g.locator(".panggung").bounding_box(); foto["kardus", 0] = g.screenshot(clip={"x": k["x"] - 90, "y": k["y"], "width": k["width"] + 180, "height": k["height"] - 10}); g.evaluate("document.body.classList.remove('tanpa')")
         g.click("#buka"); g.wait_for_timeout(1150); foto[nama, 2] = g.screenshot(); g.wait_for_timeout(2600)
