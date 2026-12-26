@@ -77,7 +77,7 @@
     "versi": null,
     "apk": null,
     "windows": null,
-    "tanggal": "2026-12-25"
+    "tanggal": "2026-12-26"
   },
   "1508827857": {
     "bintang": 1,
@@ -85,7 +85,7 @@
     "versi": null,
     "apk": null,
     "windows": null,
-    "tanggal": "2026-12-24"
+    "tanggal": "2026-12-26"
   },
   "1510019884": {
     "bintang": 1,
@@ -105,11 +105,11 @@
   },
   "1510406085": {
     "bintang": 1,
-    "web": null,
-    "versi": "1.0.11",
+    "web": "https://musa-cmyk.github.io/lakubun/",
+    "versi": "1.0.21",
     "apk": "https://github.com/musa-cmyk/lakubun/releases/latest/download/Lakubun.apk",
     "windows": null,
-    "tanggal": "2026-12-25"
+    "tanggal": "2026-12-26"
   },
   "1510458820": {
     "bintang": 1,
