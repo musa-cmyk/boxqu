@@ -18,7 +18,7 @@ const lain = [['Trakteer', d.trakteer], ['GitHub Sponsors', d.github]].filter(([
       <p class="pengantar">Kardus digital tempat semua karya {situs.pemilik} disimpan dan disusun di rak.</p>
       <p>Setiap karya punya repo sendiri. {situs.nama} memuat judul, penjelasan, dan jalan menuju ke sana. Angka di samping bintang adalah jumlah orang yang memberi bintang di GitHub. Repo publik yang baru dibuat masuk sendiri ke rak <strong>Baru masuk</strong>, dan ikon, versi, serta bintangnya ikut diperbarui. Pemeriksaannya empat kali sehari.</p>
       <p>Situs ini tidak melacak pengunjung.</p>
-      <section id="pembuat"><h2>Pembuat</h2>{!situs.milikPembuat && <p>Isi kardus ini milik <a href={`https://github.com/${situs.akun}`}>{situs.pemilik}</a>.</p>}<p>{situs.milikPembuat ? '' : 'BoxQu '}{situs.milikPembuat ? situs.atribusi : situs.atribusi.replace('Dibuat', 'dibuat')}. {situs.tentang}</p><p><a href={situs.asli}>{situs.asli.replace('https://', '')}</a></p></section>
+      <section id="pembuat"><h2>Pembuat</h2>{!situs.milikPembuat && <p>Isi kardus ini milik <a href={`https://github.com/${situs.akun}`}>{situs.pemilik}</a>.</p>}<p>{situs.milikPembuat ? '' : 'BoxQu '}{situs.milikPembuat ? 'Dibuat' : 'dibuat'} oleh {situs.pembuat} · <a href={situs.web} target="_blank" rel="noopener">{situs.brand}</a>. {situs.tentang}</p><p><a href={situs.asli}>{situs.asli.replace('https://', '')}</a></p></section>
       <section id="dukung" class="dukung">
         <div><h2>Dukung pengembang</h2><p>{d.message}</p>
           <a class="tombol utama besar" href={d.saweria || situs.saweria} target="_blank" rel="noopener"><Ikon nama="coffee" ukuran={18} />Dukung lewat Saweria</a>

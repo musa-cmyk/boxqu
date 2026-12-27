@@ -15,6 +15,7 @@ const situs = {
   // Pembuat BoxQu. Wajib tetap tampil di halaman Tentang (lihat NOTICE).
   pembuat: 'musa-cmyk',
   brand: 'Ruang Digital',
+  web: 'https://ruangdigital-id.vercel.app/',
   asli: 'https://github.com/musa-cmyk/boxqu',
   saweria: 'https://saweria.co/pixeldev',
   ajakanSetelah: 10,
