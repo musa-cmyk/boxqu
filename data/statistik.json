@@ -1,12 +1,4 @@
 {
-  "1369042909": {
-    "bintang": 0,
-    "web": "https://tbpsr-demo.vercel.app/",
-    "versi": null,
-    "apk": null,
-    "windows": null,
-    "tanggal": "2026-12-26"
-  },
   "1412710979": {
     "bintang": 1,
     "web": "https://ruang-digital-eta.vercel.app/",
@@ -18,26 +10,26 @@
   "1488399845": {
     "bintang": 1,
     "web": null,
-    "versi": "1.1.44",
+    "versi": "1.1.46",
     "apk": "https://github.com/musa-cmyk/konverta/releases/latest/download/Konverta.apk",
     "windows": "https://github.com/musa-cmyk/konverta/releases/latest/download/Konverta-Setup.msi",
-    "tanggal": "2026-12-25"
+    "tanggal": "2026-12-27"
   },
   "1489424765": {
     "bintang": 1,
     "web": "https://desktop-gold-theta.vercel.app/",
-    "versi": "1.0.52",
+    "versi": "1.0.54",
     "apk": "https://github.com/musa-cmyk/ambilin/releases/latest/download/Ambilin.apk",
-    "windows": "https://github.com/musa-cmyk/ambilin/releases/download/v1.0.52/Ambilin-Laptop-Setup-52.exe",
-    "tanggal": "2026-12-24"
+    "windows": "https://github.com/musa-cmyk/ambilin/releases/download/v1.0.54/Ambilin-Laptop-Setup-54.exe",
+    "tanggal": "2026-12-27"
   },
   "1504550406": {
     "bintang": 1,
     "web": null,
-    "versi": "1.0.26",
+    "versi": "1.0.28",
     "apk": "https://github.com/musa-cmyk/artiin/releases/latest/download/Artiin.apk",
     "windows": null,
-    "tanggal": "2026-12-25"
+    "tanggal": "2026-12-27"
   },
   "1507410287": {
     "bintang": 1,
@@ -45,7 +37,7 @@
     "versi": null,
     "apk": null,
     "windows": null,
-    "tanggal": "2026-12-25"
+    "tanggal": "2026-12-27"
   },
   "1507514226": {
     "bintang": 1,
@@ -82,26 +74,26 @@
   "1510019884": {
     "bintang": 1,
     "web": null,
-    "versi": "1.0.19",
+    "versi": "1.0.21",
     "apk": "https://github.com/musa-cmyk/sundry/releases/latest/download/Olahin.apk",
     "windows": null,
-    "tanggal": "2026-12-25"
+    "tanggal": "2026-12-27"
   },
   "1510087505": {
     "bintang": 1,
     "web": null,
-    "versi": "1.0.16",
+    "versi": "1.0.20",
     "apk": "https://github.com/musa-cmyk/kuasin/releases/latest/download/Kuasin.apk",
     "windows": null,
-    "tanggal": "2026-12-25"
+    "tanggal": "2026-12-27"
   },
   "1510406085": {
     "bintang": 1,
     "web": "https://musa-cmyk.github.io/lakubun/",
-    "versi": "1.0.25",
+    "versi": "1.0.27",
     "apk": "https://github.com/musa-cmyk/lakubun/releases/latest/download/Lakubun.apk",
     "windows": null,
-    "tanggal": "2026-12-26"
+    "tanggal": "2026-12-27"
   },
   "1510458820": {
     "bintang": 1,
